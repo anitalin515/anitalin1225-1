@@ -13,6 +13,9 @@ export default defineConfig(() => {
     : './';
   return {
     base,
+    build: {
+      target: 'es2020',
+    },
     plugins: [
       react(),
       tailwindcss(),

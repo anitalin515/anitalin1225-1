@@ -14,8 +14,24 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-[#173129] text-[#FAF3E6] antialiased selection:bg-[#E2B45A]/30 selection:text-[#FAF3E6]">
-    <div id="root"></div>
+  <body class="bg-[#173129] text-[#FAF3E6] antialiased selection:bg-[#E2B45A]/30 selection:text-[#FAF3E6]" bgcolor="#173129">
+    <div id="root">
+      <div id="boot-fallback" hidden style="min-height:100vh;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:24px;text-align:center;background:#173129;color:#FAF3E6;font-family:system-ui,-apple-system,sans-serif;">
+        <p style="margin:0;font-size:18px;font-weight:700;color:#E2B45A;">暖冬聖誕魔法賀卡尚未載入完成</p>
+        <p style="margin:0;max-width:420px;font-size:14px;line-height:1.6;color:#DCE5DD;">
+          若您在 GitHub Pages 看到此畫面，請確認倉庫 <strong>Settings → Pages → Source</strong> 已改選為 <strong>GitHub Actions</strong>，並等待 Actions 的 Build 與 Deploy 皆呈現綠燈後重新整理。
+        </p>
+      </div>
+    </div>
+    <script>
+      window.setTimeout(function () {
+        var el = document.getElementById('boot-fallback');
+        if (el) {
+          el.hidden = false;
+          el.style.display = 'flex';
+        }
+      }, 3000);
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
