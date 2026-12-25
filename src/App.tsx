@@ -110,6 +110,12 @@ export default function App() {
 
   const handleOpenCreateLink = () => {
     startMusicIfEnabled();
+    if (isRecipientMode) {
+      setMeta({ ...DEFAULT_CARD_META });
+      setOrnaments([]);
+      setStarPlaced(false);
+      setScratched(false);
+    }
     setIsRecipientMode(false);
     setStage('CREATE_LINK');
   };
@@ -385,6 +391,10 @@ export default function App() {
           }}
           onCreateOwnLink={() => {
             christmasAudio.playSoftClick();
+            setMeta({ ...DEFAULT_CARD_META });
+            setOrnaments([]);
+            setStarPlaced(false);
+            setScratched(false);
             setIsRecipientMode(false);
             setStage('CREATE_LINK');
           }}
