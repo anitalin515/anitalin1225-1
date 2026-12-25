@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+:root {
+  --bg-spruce: #173129;
+  --bg-spruce-deep: #10241e;
+  --surface-spruce: #214237;
+  --paper-cream: #faf3e6;
+  --paper-linen: #f2e6d0;
+  --ink-cocoa: #3d2c24;
+  --ink-muted: #6e584a;
+  --accent-berry: #b83b32;
+  --accent-berry-dark: #942a22;
+  --accent-gold: #e2b45a;
+  --accent-gold-soft: rgba(226, 180, 90, 0.35);
+  --accent-sage: #4a7c64;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    min-height: 100dvh;
+    background-color: var(--bg-spruce);
+    font-family: "Noto Sans TC", system-ui, -apple-system, sans-serif;
+    overscroll-behavior-y: none;
+  }
+}
+
+.font-display {
+  font-family: "Fraunces", "Noto Sans TC", Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe area helpers for mobile notches & home bars */
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top), 0.75rem);
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+}
+
+/* Soft edge blend for the isolated tree illustration */
+.tree-blend-mask {
+  mask-image: radial-gradient(ellipse 88% 92% at 50% 50%, #000 72%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 92% at 50% 50%, #000 72%, transparent 100%);
+}
+
+/* Paper grain texture overlay for the greeting card */
+.parchment-surface {
+  background-color: var(--paper-cream);
+  background-image:
+    radial-gradient(rgba(122, 92, 62, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(226, 180, 90, 0.06) 1px, transparent 0),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.5) 0%, rgba(242, 230, 208, 0.4) 100%);
+  background-size: 22px 22px, 34px 34px, 100% 100%;
+  background-position: 0 0, 11px 11px, 0 0;
+}
+
+/* 3D card flip (compositor-only transform) */
+.card-scene {
+  perspective: 1400px;
+}
+
+.card-inner {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Subtle animations */
+@keyframes ornamentPop {
+  0% {
+    transform: translate(-50%, -50%) scale(0.45) rotate(-10deg);
+    opacity: 0;
+  }
+  60% {
+    transform: translate(-50%, -50%) scale(1.14) rotate(5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1) rotate(var(--ornament-rot, 0deg));
+    opacity: 1;
+  }
+}
+
+.animate-ornament-pop {
+  animation: ornamentPop 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes gentleSway {
+  0%, 100% {
+    transform: translate(-50%, -50%) rotate(calc(var(--ornament-rot, 0deg) - 2deg));
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(calc(var(--ornament-rot, 0deg) + 2deg));
+  }
+}
+
+.animate-gentle-sway {
+  animation: gentleSway 4.2s ease-in-out infinite;
+}
+
+@keyframes starGlowPulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.18);
+    opacity: 1;
+  }
+}
+
+.animate-star-halo {
+  animation: starGlowPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes lightTwinkle {
+  0%, 100% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.18);
+  }
+}
+
+.animate-twinkle {
+  animation: lightTwinkle 2.1s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.4s ease-in-out infinite;
+}
+
+@keyframes sparkleBurst {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx, 0px), var(--dy, -30px)) scale(0.2);
+    opacity: 0;
+  }
+}
+
+.animate-sparkle {
+  animation: sparkleBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-rise {
+  animation: fadeRise 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-sway,
+  .animate-star-halo,
+  .animate-twinkle,
+  .animate-float-slow {
+    animation: none;
+  }
+  .card-inner {
+    transition: opacity 0.2s ease;
+  }
+}

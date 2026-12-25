@@ -1,0 +1,6 @@
+{
+  "name": "暖冬聖誕魔法賀卡",
+  "description": "手機與電腦皆可遊玩的歐風可愛聖誕賀卡小遊戲：親手裝飾聖誕樹、手指刮開金箔刮刮樂抽取祝福，填入祝賀人員姓名並下載或分享專屬賀卡，內建八音盒聖誕配樂與互動音效。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
